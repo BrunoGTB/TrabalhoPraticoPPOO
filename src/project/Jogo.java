@@ -6,7 +6,8 @@ import java.util.Random;
 
 /**
  * Classe principal de controle do jogo "World of Zuul".
- * Gerencia o loop da partida, inicializa o mapa e o jogador, e processa os comandos inseridos.
+ * Gerencia o estado da partida, inicializa o mapa e o jogador, processa os comandos inseridos
+ * e notifica a interface através de um OuvinteJogo.
  */
 public class Jogo 
 {
@@ -19,10 +20,11 @@ public class Jogo
        
     /**
      * Inicializa uma nova partida a partir de uma casa já carregada, sorteia o estado inicial
-     * das portas, distribui os itens, grava o gabarito e define aleatoriamente o número
-     * de tentativas do caçador (entre 10 e 30).
+     * das portas, distribui os itens e define aleatoriamente o número de tentativas do caçador
+     * (entre 10 e 30).
      *
      * @param casa estrutura do mapa contendo os ambientes e portas do jogo.
+     * @param ouvinte componente responsável por receber e exibir os eventos e mensagens do jogo.
      */
     public Jogo(Casa casa, OuvinteJogo ouvinte) 
     {
@@ -36,6 +38,10 @@ public class Jogo
         cacador = new Cacador(casa.getAmbienteInicial(), tentativas);
     }
 
+    /**
+     * Inicia a partida gravando o arquivo de gabarito, exibindo as mensagens de boas-vindas,
+     * recolhendo eventuais itens do ambiente inicial e notificando o estado inicial ao ouvinte.
+     */
     public void iniciar(){
         GravadorGabarito gravador = new GravadorGabarito("gabarito.txt");
         try{
@@ -49,8 +55,10 @@ public class Jogo
     }
 
     /**
-     * Inicia e mantém o loop principal do jogo até que o jogador decida sair,
-     * tente explodir o chão em busca do tesouro ou esgote suas tentativas disponíveis.
+     * Processa uma linha de comando enviada pelo jogador, atualiza o estado da partida
+     * e verifica condições de derrota ou encerramento do jogo.
+     *
+     * @param linha texto do comando digitado pelo jogador.
      */
     public void executarComando(String linha) {            
         if(terminado) return;
