@@ -19,6 +19,17 @@ import project.LeitorArquivo;
  */
 public class Principal {
 
+    /**
+     * Construtor privado: esta classe só serve para iniciar o programa e não deve ser instanciada.
+     */
+    private Principal() {
+    }
+
+    /**
+     * Ponto de entrada do jogo: lê o arquivo casa.txt, monta a casa e o mapa,
+     * cria a janela e inicia a partida.
+     * @param args argumentos de linha de comando (não utilizados)
+     */
     public static void main(String[] args) {
         try{
             LeitorArquivo leitor = new LeitorArquivo("src/casa.txt");

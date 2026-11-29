@@ -21,11 +21,19 @@ public class Comando
         this.segundaPalavra = segundaPalavra;
     }
 
+    /**
+     * Retorna a palavra de ação do comando.
+     * @return palavra de comando, ou null se o comando não foi reconhecido
+     */
     public String getPalavraDeComando()
     {
         return palavraDeComando;
     }
 
+    /**
+     * Retorna a segunda palavra do comando, como o nome do ambiente de destino.
+     * @return segunda palavra, ou null se não foi digitada
+     */
     public String getSegundaPalavra()
     {
         return segundaPalavra;

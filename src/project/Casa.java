@@ -83,6 +83,10 @@ public class Casa {
         return ambientes.get(randomizer.nextInt(ambientes.size()));
     }
 
+    /**
+     * Retorna o ambiente onde o tesouro está enterrado.
+     * @return ambiente do tesouro, ou null se os itens ainda não foram distribuídos
+     */
     public Ambiente getAmbienteTesouro(){
         return ambienteTesouro;
     }
@@ -134,6 +138,10 @@ public class Casa {
         }
     }
 
+    /**
+     * Retorna o ambiente onde o caçador começa o jogo, definido no arquivo casa.txt.
+     * @return ambiente inicial
+     */
     public Ambiente getAmbienteInicial(){
         return ambienteInicial;
     }

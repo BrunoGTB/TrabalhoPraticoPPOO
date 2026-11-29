@@ -7,6 +7,11 @@ import java.awt.image.BufferedImage;
  */
 public class Letra extends Desenhavel{
     // CONSTRUTOR:
+    /**
+     * Cria uma letra de letreiro em uma posição do mapa.
+     * @param posicao posição da letra no mapa
+     * @param letra caractere a ser desenhado
+     */
     public Letra(Posicao posicao, char letra) {
         super(posicao, charParaImagem(letra));
     }

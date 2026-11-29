@@ -20,6 +20,10 @@ public class ChaveMestra extends Item{
         return "Chave Mestra";
     }
 
+    /**
+     * Retorna quantas portas a chave ainda consegue abrir.
+     * @return durabilidade restante da chave
+     */
     public int getDurabilidade(){
         return durabilidade;
     }

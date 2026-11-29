@@ -16,6 +16,10 @@ import java.util.Set;
 public class BuscaAEstrela implements BuscaCaminho {
     private final Mapa mapa;
 
+    /**
+     * Cria a busca A* para um mapa.
+     * @param mapa mapa onde os caminhos serão procurados
+     */
     public BuscaAEstrela(Mapa mapa) {
         this.mapa = mapa;
     }

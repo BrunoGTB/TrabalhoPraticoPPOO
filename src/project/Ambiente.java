@@ -63,11 +63,19 @@ public class Ambiente
         saidas.put(porta.getOutroLado(this).getNome(), porta);
     }
 
+    /**
+     * Retorna a descrição do ambiente, usada nas mensagens (por exemplo "na Cozinha").
+     * @return descrição do ambiente
+     */
     public String getDescricao()
     {
         return descricao;
     }
 
+    /**
+     * Retorna o nome do ambiente, usado nos comandos e no arquivo casa.txt.
+     * @return nome do ambiente
+     */
     public String getNome(){
         return nome;
     }
@@ -122,6 +130,10 @@ public class Ambiente
         return mensagens;
     }
 
+    /**
+     * Retorna os itens que ainda estão no ambiente.
+     * @return lista somente leitura com os itens do ambiente
+     */
     public List<Item> getItens(){
         return Collections.unmodifiableList(itens);
     }

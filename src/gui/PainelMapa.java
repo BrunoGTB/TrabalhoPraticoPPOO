@@ -8,11 +8,13 @@ import javax.swing.JPanel;
 
 /**
  * Painel gráfico responsável por desenhar a grade do mapa, os elementos do cenário
- * e a posição atual do jogador.
+ * (paredes e letreiros) e a posição atual do jogador.
  */
 public class PainelMapa extends JPanel{
     private static final int TAMANHO_CELULA = 25;
+    /** Mapa da casa que será desenhado. */
     private final Mapa mapa;
+    /** Jogador desenhado por cima do mapa. */
     private final Jogador jogador;
     
     /**

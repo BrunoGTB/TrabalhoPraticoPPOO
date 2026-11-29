@@ -25,10 +25,18 @@ public class Cacador {
         this.tentativas = tentativas;
     }
 
+    /**
+     * Retorna o ambiente onde o caçador está.
+     * @return ambiente atual
+     */
     public Ambiente getAmbienteAtual(){
         return ambienteAtual;
     }
 
+    /**
+     * Retorna quantas tentativas de abrir portas ainda restam.
+     * @return número de tentativas restantes
+     */
     public int getTentativas(){
         return tentativas;
     }
@@ -51,6 +59,10 @@ public class Cacador {
         this.chave = chave;
     }
 
+    /**
+     * Retorna as dicas que o caçador já encontrou.
+     * @return lista somente leitura com as dicas encontradas
+     */
     public List<Dica> getDicas(){
         return Collections.unmodifiableList(dicas);
     }

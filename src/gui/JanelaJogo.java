@@ -28,15 +28,25 @@ import project.OuvinteJogo;
  * e o campo de entrada de comandos.
  */
 public class JanelaJogo extends JFrame implements OuvinteJogo, ActionListener{
+    /** Jogo que recebe os comandos digitados na janela. */
     private Jogo jogo;
+    /** Indica se a partida já terminou, para não reativar o campo de comando. */
     private boolean encerrado;
+    /** Posição no mapa onde o caçador fica em cada ambiente, indexada pelo nome do ambiente. */
     private final Map<String, Posicao> posicoes;
+    /** Painel que desenha o mapa da casa e o jogador. */
     private final PainelMapa painelMapa;
+    /** Responsável por animar o jogador pelo caminho calculado com o A*. */
     private final AnimadorJogador animador;
+    /** Mostra o número de tentativas restantes. */
     private final JLabel rotuloTentativas;
+    /** Mostra a durabilidade da chave mestra. */
     private final JLabel rotuloChave;
+    /** Área onde aparecem as dicas encontradas. */
     private final JTextArea areaDicas;
+    /** Área onde aparecem as mensagens do jogo. */
     private final JTextArea areaMensagens;
+    /** Campo onde o jogador digita os comandos. */
     private final JTextField campoComando;
 
     /**

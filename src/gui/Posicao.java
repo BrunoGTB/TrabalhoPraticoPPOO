@@ -19,10 +19,18 @@ public class Posicao {
         this.y = y;
     }
 
+    /**
+     * Retorna a coordenada horizontal (coluna) da posição.
+     * @return coordenada x
+     */
     public int getX() {
         return x;
     }
 
+    /**
+     * Retorna a coordenada vertical (linha) da posição.
+     * @return coordenada y
+     */
     public int getY() {
         return y;
     }

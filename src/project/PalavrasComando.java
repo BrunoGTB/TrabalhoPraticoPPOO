@@ -10,6 +10,12 @@ public class PalavrasComando
     };
 
     /**
+     * Cria o conjunto de palavras de comando válidas do jogo.
+     */
+    public PalavrasComando() {
+    }
+
+    /**
      * Verifica se uma determinada string corresponde a um comando válido do jogo.
      *
      * @param umaString a palavra a ser verificada.

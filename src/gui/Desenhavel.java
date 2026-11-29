@@ -29,14 +29,26 @@ public abstract class Desenhavel {
     }
 
     // MÉTODOS:
+    /**
+     * Retorna a posição atual do elemento no mapa.
+     * @return posição do elemento
+     */
     public Posicao getPosicaoOrigem(){
         return posicaoOrigem;
     }
 
+    /**
+     * Retorna a imagem usada para desenhar o elemento.
+     * @return imagem do elemento
+     */
     public Image getImagem(){
         return imagem;
     }
 
+    /**
+     * Altera a posição do elemento no mapa. Usado pelas subclasses que se movem, como o Jogador.
+     * @param localizacao nova posição do elemento
+     */
     protected void setPosicaoOrigem(Posicao localizacao){
         posicaoOrigem = localizacao;
     }
@@ -53,6 +65,7 @@ public abstract class Desenhavel {
     /**
      * Carrega uma imagem a partir do caminho de um recurso do projeto.
      * @param caminho caminho da imagem, por exemplo "/Imagens/tijolo.png"
+     * @return imagem carregada
      */
     public static Image carregarImagem(String caminho){
         return new ImageIcon(Desenhavel.class.getResource(caminho)).getImage();

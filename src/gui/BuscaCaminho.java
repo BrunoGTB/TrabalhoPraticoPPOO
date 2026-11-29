@@ -8,6 +8,7 @@ import java.util.List;
  */
 public interface BuscaCaminho {
     /**
+     * Encontra um caminho entre duas posições do mapa, desviando das paredes.
      * @param origem posição de partida
      * @param destino posição de chegada
      * @return lista de posições da origem até o destino, ou lista vazia se não houver caminho

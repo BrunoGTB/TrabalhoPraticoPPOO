@@ -52,14 +52,26 @@ public class Mapa {
         }
     }
 
+    /**
+     * Retorna os elementos desenháveis do mapa (paredes e letras).
+     * @return lista somente leitura com os elementos do mapa
+     */
     public List<Desenhavel> getDesenhaveis() {
         return Collections.unmodifiableList(itens);
     }
     
+    /**
+     * Retorna a largura do mapa em células.
+     * @return largura do mapa
+     */
     public int getLargura() {
         return largura;
     }
 
+    /**
+     * Retorna a altura do mapa em células.
+     * @return altura do mapa
+     */
     public int getAltura() {
         return altura;
     }
@@ -74,8 +86,10 @@ public class Mapa {
     }
 
     /**
-    * Informa se uma posição está dentro dos limites do mapa.
-    */
+     * Informa se uma posição está dentro dos limites do mapa.
+     * @param p posição a verificar
+     * @return true se a posição está dentro do mapa
+     */
     public boolean estaDentro(Posicao p) {
         return p.getX() >= 0 && p.getX() < largura
             && p.getY() >= 0 && p.getY() < altura;
