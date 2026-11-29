@@ -9,7 +9,11 @@ import project.ArquivoInvalidoException;
 import project.Casa;
 import project.Jogo;
 import project.LeitorArquivo;
+
 /**
+ * Ponto de entrada da versão com interface gráfica (GUI) do jogo "World of Zuul".
+ * Carrega o arquivo de configuração da casa, monta o mapa visual, inicializa a janela
+ * e conecta o controlador da partida.
  *
  * @author Luiz Merschmann
  */
