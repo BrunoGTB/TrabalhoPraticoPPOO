@@ -2,15 +2,15 @@ package project;
 import java.util.Scanner;
 
 /**
- * Responsável por ler a entrada de texto do usuário no terminal e convertê-la
- * em objetos Comando compreensíveis pelo jogo.
+ * Responsável por interpretar uma linha de texto e convertê-la
+ * em um objeto Comando compreensível pelo jogo.
  */
 public class Analisador 
 {
     private PalavrasComando palavrasDeComando;
 
     /**
-     * Inicializa o analisador com o dicionário de comandos válidos e o leitor de entrada padrão.
+     * Inicializa o analisador com o dicionário de comandos válidos do jogo.
      */
     public Analisador() 
     {
@@ -18,10 +18,11 @@ public class Analisador
     }
 
     /**
-     * Lê a próxima linha digitada pelo jogador, separa a primeira palavra e o restante
-     * do texto e retorna o comando correspondente.
+     * Analisa uma linha de texto, separa a primeira palavra e o restante
+     * do conteúdo e retorna o comando correspondente.
      *
-     * @return Um objeto Comando contendo a ação identificada (ou null se inválida).
+     * @param linha texto inserido pelo jogador para ser interpretado.
+     * @return Um objeto Comando contendo a ação identificada (ou null se inválida) e o seu complemento.
      */
     public Comando analisar(String linha){
         String palavra1 = null;
