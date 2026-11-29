@@ -9,14 +9,20 @@ import project.LeitorArquivo;
 public class ConstrutorMapa {
     private final Mapa mapa;
 
+    /**
+     * Cria um construtor associado ao mapa que será preenchido.
+     *
+     * @param mapa instância de Mapa que receberá os elementos estruturais.
+     */
     public ConstrutorMapa(Mapa mapa){
         this.mapa = mapa;
     }
 
     /**
-     * Lê o arquivo do mapa e adiciona as paredes e os letreiros ao Mapa.
-     * Linhas vazias, comentários (#) e linhas de outros tipos são ignoradas.
-     * @param nomeArquivo nome do arquivo texto do mapa
+     * Lê os registros do arquivo do mapa e adiciona as paredes e os letreiros ao Mapa.
+     *
+     * @param leitor leitor contendo os registros estruturados do mapa.
+     * @throws ArquivoInvalidoException se houver coordenadas inválidas ou direção de letreiro incorreta.
      */
     public void montarMapa(LeitorArquivo leitor) throws ArquivoInvalidoException{
         for(String[] registro : leitor.getRegistros("PAREDE")){
