@@ -22,6 +22,11 @@ import project.Dica;
 import project.Jogo;
 import project.OuvinteJogo;
 
+/**
+ * Janela principal da interface gráfica (Swing) do jogo "World of Zuul".
+ * Exibe o mapa, o estado atual do caçador, as dicas encontradas, o histórico de mensagens
+ * e o campo de entrada de comandos.
+ */
 public class JanelaJogo extends JFrame implements OuvinteJogo, ActionListener{
     private Jogo jogo;
     private boolean encerrado;
@@ -34,6 +39,13 @@ public class JanelaJogo extends JFrame implements OuvinteJogo, ActionListener{
     private final JTextArea areaMensagens;
     private final JTextField campoComando;
 
+    /**
+     * Constrói e exibe a janela gráfica do jogo com os painéis de status, mapa, dicas e comandos.
+     *
+     * @param mapa estrutura visual do mapa contendo paredes e letreiros.
+     * @param posicoes mapeamento entre os nomes dos ambientes e suas coordenadas no mapa.
+     * @param inicio posição inicial do jogador na interface gráfica.
+     */
     public JanelaJogo(Mapa mapa, Map<String, Posicao> posicoes, Posicao inicio){
         super("World of Zuul");
         this.posicoes = posicoes;
@@ -59,6 +71,11 @@ public class JanelaJogo extends JFrame implements OuvinteJogo, ActionListener{
         setVisible(true);
     }
 
+    /**
+     * Associa a instância de controle do jogo à janela gráfica e foca o campo de comandos.
+     *
+     * @param jogo controlador principal da partida.
+     */
     public void conectar(Jogo jogo){
         this.jogo = jogo;
         campoComando.requestFocusInWindow();
@@ -152,6 +169,10 @@ public class JanelaJogo extends JFrame implements OuvinteJogo, ActionListener{
         campoComando.setEnabled(false);
     }
 
+    /**
+     * Reativa o campo de digitação de comandos após o término da animação de movimento,
+     * caso a partida ainda não tenha sido encerrada.
+     */
     public void animacaoConcluida(){
         if(!encerrado){
             campoComando.setEnabled(true);
