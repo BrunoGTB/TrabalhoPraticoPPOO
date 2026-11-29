@@ -6,11 +6,22 @@ import java.awt.Graphics;
 
 import javax.swing.JPanel;
 
+/**
+ * Painel gráfico responsável por desenhar a grade do mapa, os elementos do cenário
+ * e a posição atual do jogador.
+ */
 public class PainelMapa extends JPanel{
     private static final int TAMANHO_CELULA = 25;
     private final Mapa mapa;
     private final Jogador jogador;
     
+    /**
+     * Cria o painel de visualização do mapa configurando seu tamanho preferido
+     * com base nas dimensões do mapa e no tamanho padrão de cada célula.
+     *
+     * @param mapa estrutura do mapa contendo os elementos desenháveis.
+     * @param jogador representação gráfica do jogador a ser exibida no painel.
+     */
     public PainelMapa(Mapa mapa, Jogador jogador){
         this.mapa = mapa;
         this.jogador = jogador;
